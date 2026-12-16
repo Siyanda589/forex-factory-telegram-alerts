@@ -1,5 +1,4 @@
-
-name: Telegram Connection Test
+name: Forex Factory Alerts
 
 on:
   workflow_dispatch:
@@ -7,14 +6,21 @@ on:
 jobs:
   test:
     runs-on: ubuntu-latest
+
     steps:
-      - name: Send test message
-        env:
-          TELEGRAM_BOT_TOKEN: ${{ secrets.TELEGRAM_BOT_TOKEN }}
-          TELEGRAM_CHAT_ID: ${{ secrets.TELEGRAM_CHAT_ID }}
+      - name: Checkout repository
+        uses: actions/checkout@v4
+
+      - name: Show repository files
         run: |
-          curl --fail --silent --show-error \
-            --request POST \
-            "https://api.telegram.org/bot${TELEGRAM_BOT_TOKEN}/sendMessage" \
-            --data-urlencode "chat_id=${TELEGRAM_CHAT_ID}" \
-            --data-urlencode "text=SUCCESS! Your Forex Factory economic calendar alert system is connecting to Telegram."
+          pwd
+          ls -la
+          find . -maxdepth 2 -type f
+
+      - name: Set up Python
+        uses: actions/setup-python@v5
+        with:
+          python-version: "3.12"
+
+      - name: Check Python script
+        run: python forex_alerts.py
