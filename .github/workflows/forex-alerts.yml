@@ -7,9 +7,19 @@ on:
 jobs:
   test:
     runs-on: ubuntu-latest
+
     steps:
       - name: Checkout repository
         uses: actions/checkout@v4
+
+      - name: Show downloaded files
+        run: |
+          echo "CURRENT DIRECTORY:"
+          pwd
+          echo "FILES:"
+          ls -la
+          echo "PYTHON FILE SEARCH:"
+          find . -name "forex_alerts.py"
 
       - name: Set up Python
         uses: actions/setup-python@v5
@@ -18,4 +28,3 @@ jobs:
 
       - name: Run Forex alert script
         run: python forex_alerts.py
-
